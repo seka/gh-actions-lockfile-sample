@@ -1,0 +1,15 @@
+# security updates だけをまとめて受け取る設定。
+# 通常の版の更新は open-pull-requests-limit: 0 で止める（security updates はこの上限の対象外）。
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directories:
+      - "/"
+      - "/.github/actions/sample-composite"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]

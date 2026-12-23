@@ -1,0 +1,10 @@
+# composite action の中の Action に、alert と security updates の PR が来るか、
+# `uses: $/…` に書き換えた後も lockfile と合わせて直されるかを確かめる。
+name: sample-composite
+description: Dependabot と workflow lockfile の確認用
+runs:
+  using: composite
+  steps:
+    - uses: actions/download-artifact@v4.1.2
+      with:
+        name: not-exist
