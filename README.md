@@ -9,6 +9,7 @@ GitHub Actions の workflow lockfile（`.github/workflows/actions.lock`）と、
 1. lockfile で固定した Action に、Dependabot の alert が来るか
 2. security updates の PR が、`actions.lock` も作り直すか
 3. composite action（`uses: $/…` に書き換えたもの）の中の Action も、1・2 と同じになるか
+4. composite action のディレクトリだけ通常の版の更新を許すと、中の Action に PR が来て、`actions.lock` も直すか
 
 脆弱性のある版として `actions/download-artifact@v4.1.2` を使う（GHSA-cxww-7g56-2vh6、`>= 4.0.0, < 4.1.3`、修正は 4.1.3）。
 
@@ -17,7 +18,7 @@ GitHub Actions の workflow lockfile（`.github/workflows/actions.lock`）と、
 | `.github/workflows/direct.yml` | ワークフローに直接 `actions/download-artifact@v4.1.2` を書く |
 | `.github/workflows/composite.yml` | composite action を呼ぶ |
 | `.github/actions/sample-composite/action.yml` | composite action の中で `actions/download-artifact@v4.1.2` を使う |
-| `.github/dependabot.yml` | security updates だけをまとめる設定 |
+| `.github/dependabot.yml` | `/` は security updates だけ。`/.github/actions/*` は通常の版の更新も許す |
 
 ## 手順
 

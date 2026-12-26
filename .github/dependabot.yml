@@ -1,15 +1,28 @@
-# security updates だけをまとめて受け取る設定。
+# ワークフローに直接書いた Action は、security updates だけをまとめて受け取る。
 # 通常の版の更新は open-pull-requests-limit: 0 で止める（security updates はこの上限の対象外）。
+#
+# composite action の中の Action は、依存関係グラフが action.yml を読まないため alert が来ない。
+# そこで composite action のディレクトリだけ、通常の版の更新を許して 1 本の PR にまとめる
+# （dependabot/dependabot-core#6345 の回避策）。
 version: 2
 updates:
   - package-ecosystem: github-actions
-    directories:
-      - "/"
-      - "/.github/actions/sample-composite"
+    directory: "/"
     schedule:
       interval: weekly
     open-pull-requests-limit: 0
     groups:
       security:
         applies-to: security-updates
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    directories:
+      - "/.github/actions/*"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 1
+    groups:
+      composite-actions:
+        applies-to: version-updates
         patterns: ["*"]
