@@ -1,0 +1,17 @@
+# 別のリポジトリから @main で呼ばれる reusable workflow の代わり。
+# 呼んだとき、どのコミットの lockfile で中の Action を固定するかを確かめる。
+name: callee
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  called:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4.2.2
+        with:
+          persist-credentials: false

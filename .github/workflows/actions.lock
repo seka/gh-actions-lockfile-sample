@@ -3,6 +3,9 @@
 # Docs: https://gh.io/actions-lockfile
 version: 'v0.0.3'
 workflows:
+    '.github/workflows/callee.yml':
+        - 'actions/checkout@v4.2.2'
+    '.github/workflows/caller.yml': []
     '.github/workflows/composite.yml':
         - 'actions/checkout@v4.2.2'
         - 'actions/download-artifact@v8.0.2'

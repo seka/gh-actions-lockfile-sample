@@ -1,0 +1,12 @@
+# callee.yml を、別のリポジトリから呼ぶときと同じ書き方（owner/repo/path@ref）で @main から呼ぶ。
+name: caller
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  call:
+    uses: seka/gh-actions-lockfile-sample/.github/workflows/callee.yml@main
