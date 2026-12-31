@@ -1,0 +1,17 @@
+# lockfile がない ref・lockfile に項目がない ref の callee.yml を、lockfile のあるブランチから呼ぶ。
+# workflow_dispatch は main にないワークフローを動かせないので、このブランチへの push で動かす。
+name: caller-to-unlocked
+
+on:
+  push:
+    branches:
+      - check/caller-to-unlocked
+
+permissions:
+  contents: read
+
+jobs:
+  no-lockfile:
+    uses: seka/gh-actions-lockfile-sample/.github/workflows/callee.yml@check/callee-no-lockfile
+  missing-entry:
+    uses: seka/gh-actions-lockfile-sample/.github/workflows/callee.yml@check/callee-missing-entry

@@ -5,6 +5,7 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/callee.yml':
         - 'actions/checkout@v4.2.2'
+    '.github/workflows/caller-to-unlocked.yml': []
     '.github/workflows/caller.yml': []
     '.github/workflows/composite.yml':
         - 'actions/checkout@v4.2.2'
